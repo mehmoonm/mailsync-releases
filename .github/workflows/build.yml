@@ -41,6 +41,9 @@ concurrency:
 
 env:
   RELEASE_TAG: ${{ inputs.release_tag }}
+  # SHA-256 fingerprint of MailSync's Android signing certificate (public).
+  # Every release must match it, or installed apps could not update.
+  EXPECTED_CERT_SHA256: 7F:77:A6:A7:50:D9:FB:57:E8:C9:66:50:66:50:B6:B1:67:4D:EC:38:89:B4:DE:99:D5:16:94:47:85:6A:FB:58
   SOURCE_REF: ${{ inputs.source_ref }}
 
 jobs:
@@ -157,6 +160,12 @@ jobs:
           KEY_ALIAS=$(printf '%s' "$KEY_ALIAS" | tr -d '\r\n' | sed 's/^ *Value: *//; s/^ *//; s/ *$//')
           if ! keytool -list -keystore android/app/release.jks -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null 2>&1; then
             echo "::error::The signing key opened, but ANDROID_KEYSTORE_PASSWORD or ANDROID_KEY_ALIAS does not match it (or the key value is incomplete)."
+            exit 1
+          fi
+          FP=$(keytool -list -v -keystore android/app/release.jks -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" 2>/dev/null \
+            | sed -n 's/^[[:space:]]*SHA256: //p' | head -1)
+          if [ "$FP" != "$EXPECTED_CERT_SHA256" ]; then
+            echo "::error::This is not MailSync's signing key (fingerprint $FP). Re-enter the ANDROID_* secrets from MailSync-signing-secrets.txt."
             exit 1
           fi
           cat > android/key.properties <<PROPS
