@@ -193,6 +193,8 @@ jobs:
           keys = ["SUPABASE_URL", "SUPABASE_KEY", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "MS_CLIENT_ID"]
           json.dump({k: os.environ.get(k, "").strip() for k in keys}, open("config.json", "w"))
           PY
+          echo "Google mail sign-in: $([ -n "$GOOGLE_CLIENT_ID" ] && [ -n "$GOOGLE_CLIENT_SECRET" ] && echo configured || echo 'not configured')"
+          echo "Microsoft mail sign-in: $([ -n "$MS_CLIENT_ID" ] && echo configured || echo 'not configured')"
       - run: flutter build apk --release --split-per-abi --dart-define-from-file=config.json
       - run: flutter build apk --release --dart-define-from-file=config.json
       - name: Check the APKs are signed with MailSync's key
@@ -264,6 +266,8 @@ jobs:
           keys = ["SUPABASE_URL", "SUPABASE_KEY", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "MS_CLIENT_ID"]
           json.dump({k: os.environ.get(k, "").strip() for k in keys}, open("config.json", "w"))
           PY
+          echo "Google mail sign-in: $([ -n "$GOOGLE_CLIENT_ID" ] && [ -n "$GOOGLE_CLIENT_SECRET" ] && echo configured || echo 'not configured')"
+          echo "Microsoft mail sign-in: $([ -n "$MS_CLIENT_ID" ] && echo configured || echo 'not configured')"
       - run: flutter build windows --release --dart-define-from-file=config.json
       - name: Zip
         shell: pwsh
