@@ -1,0 +1,262 @@
+# Builds MailSync from the private source repository (mehmoonm/mailsync)
+# and publishes the apps here, where the in-app updater looks.
+#
+# Runs here because public repositories get GitHub Actions for free.
+# The source code is never copied into this repository: it is checked out
+# inside the build machine only, and only the finished apps are published.
+#
+# Start it from the Actions tab: "Build and release" -> Run workflow.
+#
+# Secrets needed in this repository (Settings -> Secrets and variables ->
+# Actions):
+#   SOURCE_TOKEN               fine-grained token, Contents: read-only,
+#                              only on mehmoonm/mailsync
+#   ANDROID_KEYSTORE_BASE64    } the same Android signing key as before,
+#   ANDROID_KEYSTORE_PASSWORD  } so installed apps keep updating
+#   ANDROID_KEY_ALIAS          }
+#   ANDROID_KEY_PASSWORD       }
+#   SUPABASE_URL, SUPABASE_KEY   your Supabase project (built into the apps)
+#   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, MS_CLIENT_ID   optional sign-in apps
+
+name: Build and release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Version to publish, e.g. v1.1.0 (must match pubspec.yaml). Leave empty to only build and test.'
+        required: false
+        default: ''
+      source_ref:
+        description: 'Branch, tag or commit of mailsync to build'
+        required: false
+        default: 'main'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: ${{ inputs.release_tag }}
+  SOURCE_REF: ${{ inputs.source_ref }}
+
+jobs:
+  test:
+    # Only the owner's copy runs this (forks have no secrets anyway).
+    if: github.repository == 'mehmoonm/mailsync-releases'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check inputs and secrets
+        env:
+          SOURCE_TOKEN: ${{ secrets.SOURCE_TOKEN }}
+        run: |
+          if [ -z "$SOURCE_TOKEN" ]; then
+            echo "::error::Add the SOURCE_TOKEN secret (fine-grained token, Contents: read-only on mehmoonm/mailsync)."
+            exit 1
+          fi
+          if [ -n "$RELEASE_TAG" ] && ! [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Release tag must look like v1.1.0"
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          repository: mehmoonm/mailsync
+          ref: ${{ inputs.source_ref }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          persist-credentials: false
+      - name: Version matches the tag
+        if: env.RELEASE_TAG != ''
+        run: |
+          v=$(grep -m1 '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          if [ "v$v" != "$RELEASE_TAG" ]; then
+            echo "::error::pubspec.yaml says $v but the release tag is $RELEASE_TAG"
+            exit 1
+          fi
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+  prepare-release:
+    if: inputs.release_tag != ''
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Create draft release
+        run: |
+          cat > notes.md <<NOTES
+          MailSync $RELEASE_TAG
+
+          * Windows: download \`MailSync-windows-x64.zip\`, unzip and run \`camdeck.exe\`.
+          * Android: \`MailSync-android-arm64.apk\` (most phones), \`-arm32.apk\` (older phones and most TV boxes) or \`-universal.apk\`.
+
+          Installed copies update themselves (Settings > Check for updates).
+          NOTES
+          if gh release view "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $RELEASE_TAG already exists; files will be replaced."
+          else
+            gh release create "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" --draft \
+              --title "MailSync $RELEASE_TAG" --notes-file notes.md
+          fi
+
+  android:
+    needs: [test, prepare-release]
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    env:
+      HAS_SIGNING_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: mehmoonm/mailsync
+          ref: ${{ inputs.source_ref }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Refuse to release without the signing key
+        if: env.HAS_SIGNING_KEY != 'true' && env.RELEASE_TAG != ''
+        run: |
+          echo "::error::Add the ANDROID_KEYSTORE_* secrets. Without them phones could not update."
+          exit 1
+      - name: Set up release signing
+        if: env.HAS_SIGNING_KEY == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          # Pasted secrets often pick up spaces, line breaks or the
+          # "Value:" label from the notes file: keep only base64 characters.
+          printf '%s' "$KEYSTORE_BASE64" | sed 's/^[[:space:]]*Value:[[:space:]]*//' \
+            | tr -cd 'A-Za-z0-9+/=' > keystore.b64
+          if ! base64 -d keystore.b64 > android/app/release.jks 2>/dev/null; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 is not valid base64. Paste the long value again, without anything before or after it."
+            exit 1
+          fi
+          rm -f keystore.b64
+          KEYSTORE_PASSWORD=$(printf '%s' "$KEYSTORE_PASSWORD" | tr -d '\r\n' | sed 's/^ *Value: *//; s/^ *//; s/ *$//')
+          KEY_PASSWORD=$(printf '%s' "$KEY_PASSWORD" | tr -d '\r\n' | sed 's/^ *Value: *//; s/^ *//; s/ *$//')
+          KEY_ALIAS=$(printf '%s' "$KEY_ALIAS" | tr -d '\r\n' | sed 's/^ *Value: *//; s/^ *//; s/ *$//')
+          if ! keytool -list -keystore android/app/release.jks -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null 2>&1; then
+            echo "::error::The signing key opened, but ANDROID_KEYSTORE_PASSWORD or ANDROID_KEY_ALIAS does not match it (or the key value is incomplete)."
+            exit 1
+          fi
+          cat > android/key.properties <<PROPS
+          storeFile=release.jks
+          storePassword=$KEYSTORE_PASSWORD
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEY_PASSWORD
+          PROPS
+      - name: Write app config
+        shell: bash
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          MS_CLIENT_ID: ${{ secrets.MS_CLIENT_ID }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "::error::Add the SUPABASE_URL and SUPABASE_KEY secrets."
+            exit 1
+          fi
+          PYTHON=$(command -v python3 || command -v python)
+          "$PYTHON" - <<'PY'
+          import json, os
+          keys = ["SUPABASE_URL", "SUPABASE_KEY", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "MS_CLIENT_ID"]
+          json.dump({k: os.environ.get(k, "").strip() for k in keys}, open("config.json", "w"))
+          PY
+      - run: flutter build apk --release --split-per-abi --dart-define-from-file=config.json
+      - run: flutter build apk --release --dart-define-from-file=config.json
+      - name: Remove the signing key from the build machine
+        if: always()
+        run: rm -f android/app/release.jks android/key.properties config.json
+      - name: Collect APKs
+        run: |
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk dist/MailSync-android-universal.apk
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk dist/MailSync-android-arm64.apk
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk dist/MailSync-android-arm32.apk
+      - name: Add APKs to the release
+        if: env.RELEASE_TAG != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$RELEASE_TAG" dist/*.apk --clobber -R "$GITHUB_REPOSITORY"
+
+  windows:
+    needs: [test, prepare-release]
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: mehmoonm/mailsync
+          ref: ${{ inputs.source_ref }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Test the self-update script
+        run: flutter test test/updater_windows_test.dart
+      - name: Write app config
+        shell: bash
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          MS_CLIENT_ID: ${{ secrets.MS_CLIENT_ID }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "::error::Add the SUPABASE_URL and SUPABASE_KEY secrets."
+            exit 1
+          fi
+          PYTHON=$(command -v python3 || command -v python)
+          "$PYTHON" - <<'PY'
+          import json, os
+          keys = ["SUPABASE_URL", "SUPABASE_KEY", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "MS_CLIENT_ID"]
+          json.dump({k: os.environ.get(k, "").strip() for k in keys}, open("config.json", "w"))
+          PY
+      - run: flutter build windows --release --dart-define-from-file=config.json
+      - name: Zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath dist\MailSync-windows-x64.zip
+      - name: Add the Windows zip to the release
+        if: env.RELEASE_TAG != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$RELEASE_TAG" dist/MailSync-windows-x64.zip --clobber -R "$GITHUB_REPOSITORY"
+
+  release:
+    needs: [prepare-release, android, windows]
+    if: ${{ !failure() && !cancelled() && needs.prepare-release.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" --draft=false --latest
