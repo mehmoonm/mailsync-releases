@@ -195,6 +195,18 @@ jobs:
           PY
       - run: flutter build apk --release --split-per-abi --dart-define-from-file=config.json
       - run: flutter build apk --release --dart-define-from-file=config.json
+      - name: Check the APKs are signed with MailSync's key
+        run: |
+          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          want=$(echo "$EXPECTED_CERT_SHA256" | tr -d ':' | tr 'A-F' 'a-f')
+          for apk in build/app/outputs/flutter-apk/*-release.apk; do
+            got=$("$APKSIGNER" verify --print-certs "$apk" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+            if [ "$got" != "$want" ]; then
+              echo "::error::$(basename "$apk") is signed with $got, not MailSync's key. Not publishing it."
+              exit 1
+            fi
+            echo "$(basename "$apk"): signed with MailSync's key"
+          done
       - name: Remove the signing key from the build machine
         if: always()
         run: rm -f android/app/release.jks android/key.properties config.json
