@@ -99,7 +99,7 @@ jobs:
           cat > notes.md <<NOTES
           MailSync $RELEASE_TAG
 
-          * Windows: download \`MailSync-windows-x64.zip\`, unzip and run \`camdeck.exe\`.
+          * Windows: download \`MailSync-windows-x64.zip\`, unzip and run \`mailsync.exe\`.
           * Android: \`MailSync-android-arm64.apk\` (most phones), \`-arm32.apk\` (older phones and most TV boxes) or \`-universal.apk\`.
 
           Installed copies update themselves (Settings > Check for updates).
