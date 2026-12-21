@@ -84,6 +84,18 @@ section{scroll-margin-top:80px}
 .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--grad)}
 .ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
+/* comparison */
+.cmp{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;max-width:920px;margin:0 auto}
+.cmp-row{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px;padding:16px 24px;border-top:1px solid var(--line);align-items:center}
+.cmp-row:first-child{border-top:0}
+.cmp-head{background:var(--bg2);font-weight:700;font-size:.9rem;color:var(--muted)}
+.cmp-head .q{color:var(--brand)}
+.cmp-row [role=rowheader]{font-weight:600}
+.cmp .no{color:var(--muted)}
+.cmp .yes{font-weight:600;padding-left:28px;position:relative}
+.cmp .yes::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--brand) 15%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236366f1' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+@media (max-width:640px){.cmp-row{grid-template-columns:1fr;gap:4px;padding:14px 18px}.cmp-head{display:none}.cmp .no::before{content:"Typical: "}}
+
 /* privacy band */
 .band{margin-top:104px;background:linear-gradient(135deg,#1e1b4b,#3b1d6e 55%,#6b1f56);color:#eeedf7;padding:80px 0}
 .band-in{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
