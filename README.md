@@ -1,10 +1,10 @@
-# MailSync releases
+# Quillmail releases
 
-Download MailSync from [Releases](../../releases/latest):
+Download Quillmail (formerly MailSync) from [Releases](../../releases/latest):
 
-* **Windows:** `MailSync-windows-x64.zip`: unzip it and run `mailsync.exe`.
-* **Android phones:** `MailSync-android-arm64.apk`.
-* **Older phones:** `MailSync-android-arm32.apk`.
+* **Windows:** `Quillmail-windows-x64.zip`: unzip it and run `mailsync.exe`.
+* **Android phones:** `Quillmail-android-arm64.apk`.
+* **Older phones:** `Quillmail-android-arm32.apk`.
 
 Installed copies update themselves (they check daily, or Settings → Check for updates).
 
