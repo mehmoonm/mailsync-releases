@@ -1,29 +1,128 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Quillmail</title>
-<style>
-:root{--bg:#f7f7fb;--fg:#1f2328;--muted:#59636e;--accent:#4f46e5;--card:#fff;--line:#e5e7eb}
-@media (prefers-color-scheme:dark){:root{--bg:#111318;--fg:#e6e8eb;--muted:#9aa4af;--accent:#8b8cf6;--card:#1a1d24;--line:#2a2e37}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:760px;margin:0 auto;padding:32px 16px 64px}
-nav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:28px} nav a{color:var(--accent);text-decoration:none;font-weight:600}
-h1{font-size:2rem;margin:.2em 0} h2{font-size:1.2rem;margin-top:1.8em} p,li{color:var(--fg)} .muted{color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
-a{color:var(--accent)}
-</style></head><body><main>
-<nav><a href="./">Quillmail</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="https://github.com/mehmoonm/mailsync-releases/releases/latest">Download</a></nav>
+<title>Quillmail: all your email, one private inbox</title>
+<meta name="description" content="Quillmail by PLYXIO is a private email app for Windows and Android. Gmail, Outlook, Hotmail and IMAP accounts in one inbox, with your email going straight to your provider.">
+<meta property="og:title" content="Quillmail: all your email, one private inbox">
+<meta property="og:description" content="A private email app for Windows and Android, by PLYXIO.">
+<meta property="og:image" content="https://quillmail.plyxio.com/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head><body>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="./"><img src="logo.png" alt="" width="32" height="32">Quillmail</a>
+  <nav><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a></nav>
+  <a class="btn btn-sm" href="#download">Download</a>
+</div></header>
 
-<img src="logo.png" alt="" width="96" height="96" style="border-radius:22px;display:block;margin-bottom:12px">
-<h1>Quillmail</h1>
-<p>Quillmail, by PLYXIO, is a private email app for Windows and Android. It shows all your email accounts (Gmail, Outlook, Hotmail and other IMAP accounts) in one place, and keeps your account list in sync between your devices.</p>
-<div class="card">
-<ul>
-<li>One inbox for all your accounts, with search, filters, tags and snooze.</li>
-<li>Your email goes straight between your device and your email provider. It never passes through Quillmail's servers.</li>
-<li>Account settings are encrypted on your device with your own passphrase before they are synced.</li>
-<li>Pictures from the internet are blocked until you choose to show them.</li>
-</ul>
-</div>
-<p><a href="https://github.com/mehmoonm/mailsync-releases/releases/latest">Download the latest version</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a></p>
-<p class="muted" style="margin-top:3em">Quillmail (formerly MailSync) is made by PLYXIO. Last updated 17 December 2026.</p></main></body></html>
+<main>
+<section class="hero"><div class="wrap hero-in">
+  <div class="hero-copy">
+    <span class="pill">New · Quillmail, formerly MailSync</span>
+    <h1>All your email.<br><span class="grad">One calm, private inbox.</span></h1>
+    <p class="lead">Gmail, Outlook, Hotmail and any IMAP account together in one fast app for Windows and Android. Your email goes straight between your device and your provider, never through our servers.</p>
+    <div class="ctas" id="download">
+      <a class="btn" href="https://github.com/mehmoonm/mailsync-releases/releases/latest/download/Quillmail-windows-x64.zip">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zm8.5 0H21V21l-9.5-1.3z"/></svg>
+        Download for Windows</a>
+      <a class="btn btn-ghost" href="https://github.com/mehmoonm/mailsync-releases/releases/latest/download/Quillmail-android-universal.apk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10 10 0 0 0 1.5 17.5h21a10 10 0 0 0-4.9-8M7 14.8a1 1 0 1 1 0-2 1 1 0 0 1 0 2m10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2"/></svg>
+        Download for Android</a>
+    </div>
+    <p class="small">Free to download. Updates itself. Google Play version coming soon.</p>
+  </div>
+
+  <div class="mock" aria-hidden="true">
+    <div class="mock-bar"><i></i><i></i><i></i><span>Quillmail</span></div>
+    <div class="mock-body">
+      <aside>
+        <div class="mi on"><b class="dot" style="--c:#6366f1"></b>All inboxes<em>12</em></div>
+        <div class="mi"><b class="dot" style="--c:#ea4335"></b>Gmail<em>7</em></div>
+        <div class="mi"><b class="dot" style="--c:#0a64d6"></b>Outlook<em>4</em></div>
+        <div class="mi"><b class="dot" style="--c:#16a34a"></b>Work<em>1</em></div>
+        <div class="mi sep">Scheduled</div>
+        <div class="mi">Snoozed</div>
+        <div class="mi">Tracked</div>
+      </aside>
+      <div class="list">
+        <div class="chips"><span class="on">All</span><span>Unread</span><span>Newsletters</span><span>Alerts</span></div>
+        <div class="row unread"><span class="av" style="--c:#ec4899">SK</span><div><b>Sara Khan</b><p>Q4 proposal, revised pricing</p></div><time>2:43 PM</time></div>
+        <div class="row unread"><span class="av" style="--c:#8b5cf6">AM</span><div><b>Ali Malik</b><p>Re: Website kickoff on Monday</p></div><time>2:08 PM</time></div>
+        <div class="row"><span class="av" style="--c:#0ea5e9">DT</span><div><b>Design Team</b><p>New logo options attached</p></div><time>11:20 AM</time></div>
+        <div class="row"><span class="av" style="--c:#f59e0b">AC</span><div><b>Accounts</b><p>Invoice #4821 is due in 3 days</p></div><time>Yesterday</time></div>
+        <div class="row"><span class="av" style="--c:#10b981">TR</span><div><b>Travel Desk</b><p>Your booking is confirmed</p></div><time>Sat</time></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="features" class="wrap">
+  <h2 class="sec">Everything you need, nothing you don't</h2>
+  <p class="sec-sub">Built for people who live in their inbox, with the busywork done for you.</p>
+  <div class="grid">
+    <article class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></span>
+      <h3>Every account, one inbox</h3><p>Gmail, Outlook, Hotmail and any IMAP email side by side, or one at a time. Smart filters split out newsletters and alerts.</p></article>
+    <article class="card"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span>
+      <h3>Schedule and snooze</h3><p>Write now, send tomorrow at 9. Snooze an email until you're ready, and get a nudge if nobody replies.</p></article>
+    <article class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+      <h3>Know when it's read</h3><p>Optional read tracking tells you when an email is opened and which links were clicked.</p></article>
+    <article class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></span>
+      <h3>Clean up in seconds</h3><p>See who fills your inbox, then delete, archive, unsubscribe or send a sender to spam in one tap.</p></article>
+    <article class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+      <h3>Templates and rules</h3><p>Reusable replies, signatures for every account, out-of-office, and rules that sort mail as it arrives.</p></article>
+    <article class="card"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg></span>
+      <h3>Built for teams</h3><p>Share an inbox with your team, leave private notes on emails, and send personal bulk emails with unsubscribe links.</p></article>
+  </div>
+</section>
+
+<section id="privacy" class="band"><div class="wrap band-in">
+  <div>
+    <span class="pill pill-light">Private by design</span>
+    <h2>Your email never touches our servers.</h2>
+    <p>Quillmail talks directly to Gmail, Outlook or your own mail server. The only thing we sync is your list of accounts and settings, and that is locked with your own passphrase before it leaves your device.</p>
+  </div>
+  <ul class="checks">
+    <li><b>End-to-end encrypted sync</b>AES-256 encryption with a key only you know.</li>
+    <li><b>Tracking pixels blocked</b>Pictures from the internet stay hidden until you choose to show them.</li>
+    <li><b>App lock and two-step sign-in</b>PIN or fingerprint on the app, a code on your Quillmail account.</li>
+    <li><b>No ads, no selling data</b>Your email is never used for advertising or to train AI.</li>
+  </ul>
+</div></section>
+
+<section id="pricing" class="wrap">
+  <h2 class="sec">Simple pricing</h2>
+  <p class="sec-sub">Start free. Upgrade when you want more. Paid plans include a 7-day free trial and launch soon.</p>
+  <div class="prices">
+    <article class="price">
+      <h3>Free</h3><div class="amt">$0</div>
+      <ul><li>Up to 2 email accounts</li><li>All inboxes together, search and alerts</li><li>Encrypted sync between devices</li><li>App lock, themes, contacts and tags</li></ul>
+    </article>
+    <article class="price pop">
+      <span class="tag">Most popular</span>
+      <h3>Pro</h3><div class="amt">$4.99<small>/month</small></div><div class="yr">or $49.99 a year</div>
+      <ul><li>Unlimited email accounts</li><li>Read tracking</li><li>Schedule send and snooze</li><li>Templates, rules and clean up</li><li>Out of office and more signatures</li></ul>
+    </article>
+    <article class="price">
+      <h3>Business</h3><div class="amt">$9.99<small>/person/month</small></div><div class="yr">or $99.99 a year</div>
+      <ul><li>Everything in Pro</li><li>Bulk email to a list</li><li>Team inbox with shared notes</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="wrap cta-end">
+  <img src="logo.png" alt="" width="72" height="72">
+  <h2>Give your inbox a fresh start.</h2>
+  <div class="ctas center">
+    <a class="btn" href="https://github.com/mehmoonm/mailsync-releases/releases/latest/download/Quillmail-windows-x64.zip">Download for Windows</a>
+    <a class="btn btn-ghost" href="https://github.com/mehmoonm/mailsync-releases/releases/latest/download/Quillmail-android-universal.apk">Download for Android</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap foot">
+  <div class="brand"><img src="logo.png" alt="" width="24" height="24">Quillmail <span class="muted">by PLYXIO</span></div>
+  <nav><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="https://github.com/mehmoonm/mailsync-releases/releases">All versions</a><a href="https://github.com/mehmoonm/mailsync-releases/issues">Contact</a></nav>
+  <p class="muted">© 2026 PLYXIO. Quillmail was formerly called MailSync. Gmail is a trademark of Google LLC; Outlook and Hotmail are trademarks of Microsoft.</p>
+</div></footer>
+</body></html>
