@@ -214,6 +214,21 @@ jobs:
             fi
             echo "$(basename "$apk"): signed with MailSync's key"
           done
+      - name: Build the Google Play bundle
+        # Same app, minus the self-updater and the permissions Play restricts
+        # (tool/play_manifest.py). Built after the APKs so they are unaffected.
+        run: |
+          python3 tool/play_manifest.py
+          flutter build appbundle --release --dart-define-from-file=config.json --dart-define=PLAY_STORE=true
+      - name: Check the Play bundle is signed with MailSync's key
+        run: |
+          want=$(echo "$EXPECTED_CERT_SHA256" | tr -d ':' | tr 'A-F' 'a-f')
+          got=$(keytool -printcert -jarfile build/app/outputs/bundle/release/app-release.aab | grep -oiE 'SHA256: [0-9A-F:]{95}' | head -1 | awk '{print $2}' | tr -d ':' | tr 'A-F' 'a-f')
+          if [ "$got" != "$want" ]; then
+            echo "::error::The Play bundle is signed with '${got:-unknown}', not MailSync's key. Not publishing it."
+            exit 1
+          fi
+          echo "Play bundle: signed with MailSync's key"
       - name: Remove the signing key from the build machine
         if: always()
         run: rm -f android/app/release.jks android/key.properties config.json
@@ -223,11 +238,12 @@ jobs:
           cp build/app/outputs/flutter-apk/app-release.apk dist/Quillmail-android-universal.apk
           cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk dist/Quillmail-android-arm64.apk
           cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk dist/Quillmail-android-arm32.apk
-      - name: Add APKs to the release
+          cp build/app/outputs/bundle/release/app-release.aab dist/Quillmail-google-play.aab
+      - name: Add APKs and the Play bundle to the release
         if: env.RELEASE_TAG != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$RELEASE_TAG" dist/*.apk --clobber -R "$GITHUB_REPOSITORY"
+        run: gh release upload "$RELEASE_TAG" dist/*.apk dist/*.aab --clobber -R "$GITHUB_REPOSITORY"
 
   windows:
     needs: [test, prepare-release]
