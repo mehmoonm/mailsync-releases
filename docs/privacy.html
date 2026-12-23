@@ -24,7 +24,9 @@
 <ul>
 <li><strong>On your device:</strong> your sign-in tokens and passwords, in the device's secure storage; and, if you turn on offline reading, copies of recent emails, encrypted with a key kept in the device's secure storage.</li>
 <li><strong>On Quillmail's sync service (Supabase):</strong> your account list and settings, contacts and app settings, so they appear on your other devices. These are encrypted on your device with a key made from your sync passphrase (AES-256-GCM) before upload, so the service only holds unreadable data. Your sign-in email address for Quillmail itself is also stored there.</li>
-<li><strong>Open tracking (only if you turn it on for an email you send):</strong> the subject, recipients and the times your email was opened or its links clicked. This is visible only to you.</li>
+<li><strong>Open tracking (only if you turn it on for an email you send):</strong> the subject, recipients, the links in it, and when it was opened or its links clicked, with the IP address and app or browser type used to open it. Only you can see this in Quillmail.</li>
+<li><strong>Your devices:</strong> the name and type of each device signed in to your Quillmail account and when it was last used, so you can see them and sign them out.</li>
+<li><strong>Team inbox and bulk email (only if you use them):</strong> the email addresses of your team members, and the addresses of people you send bulk email to or who unsubscribe from it. Shared mailbox details and team notes are encrypted on your device first.</li>
 <li><strong>Crash reports (only if you turn them on):</strong> the error and where in the app it happened. Email addresses, links and quoted text are removed on your device before the report is sent.</li>
 </ul>
 
