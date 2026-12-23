@@ -25,11 +25,18 @@
 <li><strong>On your device:</strong> your sign-in tokens and passwords, in the device's secure storage; and, if you turn on offline reading, copies of recent emails, encrypted with a key kept in the device's secure storage.</li>
 <li><strong>On Quillmail's sync service (Supabase):</strong> your account list and settings, contacts and app settings, so they appear on your other devices. These are encrypted on your device with a key made from your sync passphrase (AES-256-GCM) before upload, so the service only holds unreadable data. Your sign-in email address for Quillmail itself is also stored there.</li>
 <li><strong>Open tracking (only if you turn it on for an email you send):</strong> the subject, recipients and the times your email was opened or its links clicked. This is visible only to you.</li>
+<li><strong>Crash reports (only if you turn them on):</strong> the error and where in the app it happened. Email addresses, links and quoted text are removed on your device before the report is sent.</li>
+</ul>
+
+<h2>Translating emails</h2>
+<ul>
+<li><strong>On Android,</strong> emails are translated on your phone with Google's ML Kit. The text of your email is not sent to Google or to us. Language packs are downloaded from Google, and ML Kit may send Google technical information such as device type and performance figures.</li>
+<li><strong>On Windows,</strong> choosing Translate opens Google Translate in your browser and sends that email's subject and text to Google, where Google's own privacy policy applies. Quillmail asks you each time before doing this.</li>
 </ul>
 
 <h2>What Quillmail does not do</h2>
 <ul>
-<li>It does not sell, rent or share your data with anyone.</li>
+<li>It does not sell or rent your data, and does not share it with anyone unless you ask it to, as when you choose Google Translate on Windows.</li>
 <li>It does not show ads or use your data for advertising.</li>
 <li>It does not use your email to train artificial intelligence or machine learning models.</li>
 <li>It does not let any person read your email. The only exceptions would be with your explicit permission for a specific email, for security purposes such as investigating abuse, or where the law requires it.</li>
@@ -43,7 +50,7 @@
 
 <h2>Contact</h2>
 <p>For questions about privacy, contact us through <a href="https://github.com/mehmoonm/mailsync-releases/issues">github.com/mehmoonm/mailsync-releases/issues</a>, or use the support email shown on the Google sign-in screen for Quillmail.</p>
-<p class="muted" style="margin-top:3em">Quillmail is made by PLYXIO. Last updated 17 December 2026.</p></main>
+<p class="muted" style="margin-top:3em">Quillmail is made by PLYXIO. Last updated 23 December 2026.</p></main>
 <footer><div class="wrap foot">
   <div class="brand"><img src="logo.png" alt="" width="24" height="24">Quillmail <span class="muted">by PLYXIO</span></div>
   <nav><a href="./">Home</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="delete-account.html">Delete account</a></nav>
