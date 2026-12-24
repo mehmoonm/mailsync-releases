@@ -24,7 +24,7 @@
 <ul>
 <li><strong>On your device:</strong> your sign-in tokens and passwords, in the device's secure storage; and, if you turn on offline reading, copies of recent emails, encrypted with a key kept in the device's secure storage.</li>
 <li><strong>On Quillmail's sync service (Supabase):</strong> your account list and settings, contacts and app settings, so they appear on your other devices. These are encrypted on your device with a key made from your sync passphrase (AES-256-GCM) before upload, so the service only holds unreadable data. Your sign-in email address for Quillmail itself is also stored there.</li>
-<li><strong>Open tracking (only if you turn it on for an email you send):</strong> the subject, recipients, the links in it, and when it was opened or its links clicked, with the IP address and app or browser type used to open it. Only you can see this in Quillmail.</li>
+<li><strong>Open tracking (only if you turn it on for an email you send):</strong> the links in it, and when it was opened or its links clicked, with the IP address and app or browser type used to open it. The subject, recipients and sending address are encrypted on your device first, so our server cannot read them (from version 1.21.3).</li>
 <li><strong>Your devices:</strong> the name and type of each device signed in to your Quillmail account and when it was last used, so you can see them and sign them out.</li>
 <li><strong>Team inbox and bulk email (only if you use them):</strong> the email addresses of your team members, and the addresses of people you send bulk email to or who unsubscribe from it. Shared mailbox details and team notes are encrypted on your device first.</li>
 <li><strong>Crash reports (only if you turn them on):</strong> the error and where in the app it happened. Email addresses, links and quoted text are removed on your device before the report is sent.</li>
@@ -51,8 +51,8 @@
 <p>Removing an account in Quillmail deletes its saved sign-in and settings from your devices and from the sync service. You can also withdraw Quillmail's access at any time from your Google account (<a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>) or Microsoft account. To have everything about you deleted from the sync service, sign out of every device after removing your accounts, or contact us.</p>
 
 <h2>Contact</h2>
-<p>For questions about privacy, contact us through <a href="https://github.com/mehmoonm/mailsync-releases/issues">github.com/mehmoonm/mailsync-releases/issues</a>, or use the support email shown on the Google sign-in screen for Quillmail.</p>
-<p class="muted" style="margin-top:3em">Quillmail is made by PLYXIO. Last updated 23 December 2026.</p></main>
+<p>For questions about privacy, email <a href="mailto:info@plyxio.com">info@plyxio.com</a>.</p>
+<p class="muted" style="margin-top:3em">Quillmail is made by PLYXIO. Last updated 24 December 2026.</p></main>
 <footer><div class="wrap foot">
   <div class="brand"><img src="logo.png" alt="" width="24" height="24">Quillmail <span class="muted">by PLYXIO</span></div>
   <nav><a href="./">Home</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="delete-account.html">Delete account</a></nav>

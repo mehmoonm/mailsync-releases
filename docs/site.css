@@ -156,3 +156,13 @@ footer{border-top:1px solid var(--line);background:var(--bg2)}
   .sec{margin-top:72px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Password reset page */
+[hidden]{display:none!important}
+.reset form{display:grid;gap:8px;max-width:380px;margin-top:24px}
+.reset label{font-weight:600;margin-top:10px}
+.reset input{width:100%;box-sizing:border-box;padding:12px 14px;font:inherit;border:1px solid #c9ccdd;border-radius:12px;background:#fff;color:#14162b}
+.reset input:focus-visible{outline:3px solid #a5a8ff;border-color:#4f46e5}
+.reset .btn{margin-top:18px;border:0;cursor:pointer;justify-content:center}
+.reset .btn:disabled{opacity:.6}
+.reset .bad{color:#b42318}.reset .ok{color:#067647;font-weight:600}

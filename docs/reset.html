@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Choose a new Quillmail password</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://sxcqlipetwugseroiifw.supabase.co; form-action 'none'; base-uri 'none'">
+<link rel="stylesheet" href="site.css">
+</head><body>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="./"><img src="logo.png" alt="" width="32" height="32">Quillmail</a>
+  <nav><a href="./#features">Features</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+  <a class="btn btn-sm" href="./#download">Download</a>
+</div></header>
+<main class="doc reset">
+<h1>Choose a new password</h1>
+<p id="intro">This is the password for your Quillmail account. Your email accounts and sync passphrase stay the same.</p>
+<form id="form" hidden>
+  <label for="p1">New password</label>
+  <input id="p1" type="password" autocomplete="new-password" required minlength="8">
+  <label for="p2">Type it again</label>
+  <input id="p2" type="password" autocomplete="new-password" required minlength="8">
+  <div id="mfa" hidden>
+    <label for="code">6-digit code from your authenticator app</label>
+    <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+  </div>
+  <button class="btn" id="save">Save password</button>
+</form>
+<p id="msg" role="status" aria-live="polite"></p>
+<noscript><p>Please turn on JavaScript to choose a new password.</p></noscript>
+</main>
+<footer><div class="wrap foot">
+  <div class="brand"><img src="logo.png" alt="" width="24" height="24">Quillmail <span class="muted">by PLYXIO</span></div>
+  <nav><a href="./">Home</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></nav>
+</div></footer>
+<script src="reset.js"></script>
+</body></html>
